@@ -1,0 +1,100 @@
+:root {
+ font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+#ledger, #connections {
+ max-inline-size: 700px;
+ padding: 16px;
+}
+#ledger #content h1, #ledger #content h2, .dlghead h2 {
+ font: 700 clamp(1.6rem, 7vw, 2rem)/1.12 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+#ledger #content h3 { font: 650 1.15rem/1.25 Manrope, system-ui, sans-serif; }
+#ledger .panel, #ledger .metrics, #ledger .period-index {
+ border-radius: 15px;
+}
+#ledger .metrics .value {
+ white-space: normal;
+ overflow-wrap: anywhere;
+ font-variant-numeric: tabular-nums;
+}
+#ledger button, #ledger select, #ledger .period-year summary, dialog button, dialog input, dialog select {
+ min-block-size: 44px;
+}
+#ledger select, dialog input, dialog select { font-size: 1rem; }
+#ledger .heading { align-items: flex-start; }
+#ledger .journal-layout { display: block; margin-block: 16px; }
+#ledger .period-index { margin-block-end: 14px; }
+#ledger .period-index.jp-has-period-picker { padding: 0; }
+.jp-has-period-picker > :not(.jp-period-picker) { display: none; }
+.jp-period-picker { display:block; width: 100%; border:0; border-radius:14px; }
+[data-jp-records] {
+ display: block;
+}
+[data-jp-records] thead, [data-jp-records] tbody > tr:not(.jp-journal-date) > td:nth-child(2) {
+ position: absolute;
+ width: 1px;
+ height: 1px;
+ padding: 0;
+ clip-path: inset(50%);
+ overflow: hidden;
+ white-space: nowrap;
+}
+[data-jp-records] tbody { display: block; }
+[data-jp-records] tbody tr {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+ align-items: center;
+ gap: 8px;
+ padding: 4px 0;
+ border-bottom: 1px solid var(--line);
+}
+[data-jp-records] tbody .jp-journal-date {
+ display: block;
+ padding: 8px 9px;
+ border: 0;
+ background: var(--bg);
+}
+[data-jp-records] tbody .jp-journal-date th { border: 0; padding: 0; }
+[data-jp-records] td { display: block; min-width: 0; padding: 5px; border: 0; overflow-wrap:anywhere; }
+[data-jp-records] .num { max-width: 45vw; font-variant-numeric: tabular-nums; }
+[data-jp-records] .jp-record-button {
+ width: 100%;
+ border: 0;
+ padding: 3px 0;
+ text-align: left;
+ font: inherit;
+ font-weight: 650;
+}
+[data-jp-records] .small:empty { display:none; }
+dialog:modal {
+ margin: auto auto 0;
+ width: min(100%, 540px);
+ max-width: 100%;
+ max-height: 92%;
+ border-radius: 22px 22px 0 0;
+ padding: 14px 16px 20px;
+}
+dialog .dlghead { align-items:center; }
+#dialog:has(#quick-entry-form) #dismiss {
+ font-size: 0;
+}
+#dialog:has(#quick-entry-form) #dismiss::after {
+ content:'Cancel';
+ font-size:1rem;
+}
+dialog #quick-entry-form .field {
+ padding: 6px 0;
+}
+dialog #quick-entry-form input, dialog #quick-entry-form select {
+ border-radius: 10px;
+}
+.jp-record-amount { font-size: 1.8rem; font-weight:700; font-variant-numeric: tabular-nums; }
+.jp-record-fields div {
+ display: flex;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 8px;
+ padding: 12px 0;
+ border-bottom: 1px solid var(--line);
+}
+.jp-record-fields dd { margin: 0; font-weight: 650; }

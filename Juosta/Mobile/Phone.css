@@ -1,0 +1,256 @@
+/* The original workspace stays in charge of colors, widgets, forms and module views. */
+.jp-header,.jp-dock,.jp-surface{display:none}
+body.jp-ready{--jp-pad:clamp(14px,4vw,24px);--jp-header:52px;--jp-dock:60px;overflow-x:clip}
+.jp-ready .jp-header{height:var(--jp-header);position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:11px;padding:0 var(--jp-pad);background:var(--rail);color:var(--rail-footer,#fff);border-bottom:2px solid var(--rail-edge,var(--gold))}
+.jp-header button{border:0;background:transparent;color:inherit;padding:0;min-width:44px;min-height:44px}
+.jp-brand{font:600 32px/1 Georgia,serif;display:grid;place-items:center}.jp-brand .logo{height:33px;width:102px;margin:0;color:inherit}.jp-brand .mark{fill:currentColor}
+.jp-sandbox{font:600 12px/1.2 Manrope,sans-serif;letter-spacing:.04em;opacity:.88;border-inline-start:1px solid currentColor;padding-inline-start:11px}
+.jp-avatar{margin-left:auto;display:grid;place-items:center}.jp-avatar .avatar,.jp-identity .avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden}.jp-avatar svg,.jp-avatar img,.jp-identity svg,.jp-identity img{width:100%;height:100%;object-fit:cover}
+.jp-ready #root .shell{display:block;min-height:0}.jp-ready #root .rail,.jp-ready #root .overview-bar,.jp-ready #root .menubtn{display:none!important}
+.jp-ready #root .space{margin:0;width:100%;min-width:0;padding:0 0 calc(var(--jp-dock) + 12px)}
+.jp-ready #root .content{width:100%;max-width:700px;margin:0 auto;padding:0 var(--jp-pad) 16px;min-width:0}
+.jp-ready #root .hero-wrap{margin:0 calc(0px - var(--jp-pad)) 0;width:auto}.jp-ready #root .dashboard-hero{padding:22px var(--jp-pad) 18px;min-height:124px}
+.jp-ready .dashboard-hero h1{font-size:clamp(33px,9vw,48px)}.jp-ready .daily-word{line-height:1.35;max-width:95%;font-size:13px}
+.jp-quick{display:flex;gap:7px;overflow:auto;scrollbar-width:none;padding:13px 0 0}.jp-shortcut{flex:1 0 auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;font-size:13px;font-weight:650;padding:5px 9px}.jp-shortcut svg{width:21px;height:21px;color:var(--accent)}
+.jp-ready #root .sectionhead{align-items:center;gap:8px;margin:19px 0 10px}.jp-ready #root .sectionhead h2{font-size:21px}.jp-ready #root .sectionhead button{min-height:44px;font-size:13px;padding:4px 9px}
+.jp-ready #root .widgets{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.jp-ready #root .widgets>.widget{width:auto;max-width:100%;min-width:0;grid-column:auto;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px #172b2110}
+.jp-ready #root .widgetbody{min-width:0}.jp-ready #root .widgets .metric{font-variant-numeric:lining-nums tabular-nums}
+.jp-ready #root .modulebar{display:flex;flex-wrap:wrap;position:static;gap:8px;align-items:center;padding:10px var(--jp-pad);min-height:0}
+.jp-ready #root .modulebar .bar-lead{padding:0;flex:1}.jp-ready #root .module-id h1{font-size:27px}
+.jp-ready #root .module-pages{order:4;display:flex;gap:5px;flex-flow:row nowrap;width:100%;overflow:auto;scrollbar-width:thin}
+.jp-ready #root .module-pages a{min-height:44px;display:grid;place-items:center;flex:0 0 auto;padding:7px 12px;border-radius:10px;text-decoration:none}.jp-ready #root .module-pages a[aria-current]{background:var(--rail);color:var(--rail-footer,#fff)}
+.jp-ready #root .module-content{max-width:none;padding:0}.jp-ready #root iframe#flight-tracker,.jp-ready #root iframe#river-ledger{width:100%;max-width:100%;border:0;min-height:calc(100dvh - 235px)}
+.jp-ready .jp-dock{position:fixed;z-index:19;inset:auto 0 0;height:var(--jp-dock);display:flex;justify-content:space-evenly;align-items:stretch;background:var(--paper);color:var(--mute);border-top:1px solid var(--line)}
+.jp-dock button{flex:1;min-width:44px;max-width:150px;display:grid;place-content:center;justify-items:center;gap:2px;border:0;background:none;font-size:12px;font-weight:600;padding:4px;line-height:1.3}
+.jp-dock svg{width:22px;height:22px}.jp-dock button[aria-current=page]{color:var(--accent)}.jp-dock button[aria-current=page] svg{stroke-width:2.2}
+.jp-ready .jp-surface:not([hidden]){position:fixed;display:block;z-index:18;inset:var(--jp-header) 0 var(--jp-dock);background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;padding:22px var(--jp-pad) 28px}
+.jp-present{overflow:hidden}.jp-title{font:550 clamp(36px,10vw,52px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.04em;margin:0 0 15px}
+.jp-search{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:0 0 14px;color:var(--mute)}
+.jp-search svg,.jp-setting svg{width:19px;height:19px;flex:none}.jp-search input{background:transparent;color:var(--ink);width:100%;min-width:0;border:0;padding:12px 0;min-height:44px;font:inherit}
+.jp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jp-grid .jp-tile{display:flex;align-items:flex-start;flex-direction:column;padding:13px 13px 12px;min-height:116px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+.jp-symbol{height:34px;width:34px;display:grid;place-items:center;color:var(--accent);margin:0 0 7px}.jp-symbol svg{width:31px;height:31px}
+.jp-tile b{font:600 24px/1.02 "Cormorant Garamond",Georgia,serif}.jp-tile small{color:var(--mute);font-size:13px;margin-top:4px}
+.jp-identity{display:flex;align-items:center;gap:12px;margin-bottom:16px}.jp-identity .avatar{background:var(--rail);color:var(--rail-footer);padding:3px}
+.jp-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.jp-list .jp-setting{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:49px;text-align:left;padding:10px 14px;font-size:15px}.jp-setting:last-child{border-bottom:0}.jp-setting svg{width:14px;color:var(--mute)}
+.jp-manage,.jp-env{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 12px;font-size:14px;color:var(--accent)}.jp-env{float:right}
+.jp-ready #account-dialog{max-width:calc(100vw - 12px);max-height:calc(100dvh - 14px);overflow:auto}
+.jp-ready #account-dialog .settings-layout{display:block;min-width:0}.jp-ready #account-dialog .settings-tree{display:flex;flex-flow:row nowrap;overflow:auto;gap:5px}.jp-ready #account-dialog .section-link{white-space:nowrap;min-height:44px}
+@media(min-width:580px){.jp-grid,.jp-ready #root .widgets{grid-template-columns:repeat(2,minmax(0,1fr))}.jp-ready #root .widgets>.wide{grid-column:1/-1}.jp-ready .jp-surface:not([hidden]){padding-inline:max(24px,calc((100vw - 640px)/2))}}
+
+/* Keep figures on a single reading line and put charts beneath them on a phone. */
+@media(max-width:579px){
+ .jp-ready #root .widgets .widget .widget-summary{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .jp-ready #root .widgets .widget .widget-upper{display:block;width:100%;min-width:0}
+ .jp-ready #root .widgets .widget .widget-upper .metric{font-size:clamp(28px,8.5vw,39px);line-height:1.05;overflow-wrap:anywhere}
+ .jp-ready #root .widgets .widget .widget-plot{width:100%;min-width:0}
+}
+.jp-ready .dashboard-hero h1[tabindex="-1"]:focus{outline:none}
+.jp-ready .jp-symbol{background:var(--bg);border-radius:9px;width:39px;height:39px}
+.jp-ready .jp-symbol svg{width:29px;height:29px}
+.jp-ready .jp-list .jp-setting:last-child{border-bottom:0}
+
+/* Paint to all four edges. Safe-area padding belongs to interactive content. */
+.jp-side{display:none}
+body.jp-ready{
+ --jp-top:max(env(safe-area-inset-top,0px),var(--jp-native-top,0px));--jp-bottom:max(env(safe-area-inset-bottom,0px),var(--jp-native-bottom,0px));
+ --jp-left:max(env(safe-area-inset-left,0px),var(--jp-native-left,0px));--jp-right:max(env(safe-area-inset-right,0px),var(--jp-native-right,0px));
+ --jp-header-total:calc(var(--jp-header) + var(--jp-top));--jp-dock-total:calc(var(--jp-dock) + var(--jp-bottom));
+ background:var(--bg);min-height:100dvh;
+}
+.jp-ready .jp-header{box-sizing:border-box;height:var(--jp-header-total);padding-top:var(--jp-top);padding-left:calc(var(--jp-pad) + var(--jp-left));padding-right:calc(var(--jp-pad) + var(--jp-right))}
+.jp-ready .jp-dock{box-sizing:border-box;height:var(--jp-dock-total);padding:0 var(--jp-right) var(--jp-bottom) var(--jp-left)}
+.jp-ready #root .space{padding:0 var(--jp-right) calc(var(--jp-dock-total) + 12px) var(--jp-left)}
+.jp-ready .jp-surface:not([hidden]){top:var(--jp-header-total);bottom:var(--jp-dock-total);padding-left:max(calc(var(--jp-pad) + var(--jp-left)),calc((100vw - 680px)/2));padding-right:max(calc(var(--jp-pad) + var(--jp-right)),calc((100vw - 680px)/2))}
+.jp-ready #root iframe#flight-tracker,.jp-ready #root iframe#river-ledger{min-height:max(240px,calc(100dvh - var(--jp-header-total) - var(--jp-dock-total) - 120px))}
+.jp-ready #account-dialog{max-width:calc(100vw - var(--jp-left) - var(--jp-right) - 12px);max-height:calc(100dvh - var(--jp-top) - var(--jp-bottom) - 14px);margin-block:auto}
+@media(max-height:480px) and (orientation:landscape){
+ body.jp-ready{--jp-header:44px;--jp-dock:44px}
+ .jp-dock button{grid-auto-flow:column;align-items:center;gap:8px}
+ .jp-ready #root .dashboard-hero{min-height:0}
+}
+@media(min-width:840px) and (min-height:480px),(horizontal-viewport-segments:2){
+ body.jp-ready{--jp-side:min(29vw,280px);--jp-detail:var(--jp-side)}
+ .jp-ready .jp-side{position:fixed;z-index:16;inset:var(--jp-header-total) auto var(--jp-dock-total) 0;display:block;overflow:auto;width:var(--jp-side);background:var(--paper);border-right:1px solid var(--line);padding:18px 12px 12px max(12px,var(--jp-left))}
+ .jp-side h2{font-size:18px;margin:0 0 10px}.jp-side .jp-side-app{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;text-align:left;padding:7px 10px;border:0;color:var(--ink)}
+ .jp-side-app svg{color:var(--accent);width:24px;height:24px}
+ .jp-ready #root .space{padding-left:var(--jp-detail)}
+ .jp-ready .jp-surface:not([hidden]){left:var(--jp-detail);padding-inline:var(--jp-pad)}
+ .jp-ready #root .widgets{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+}
+@media(horizontal-viewport-segments:2){
+ body.jp-ready{--jp-side:env(viewport-segment-width 0 0,48vw);--jp-detail:env(viewport-segment-left 1 0,52vw)}
+ .jp-ready .jp-dock{width:var(--jp-side)}
+ .jp-ready .jp-header{padding-right:calc(100vw - var(--jp-side) + 12px)}
+ .jp-ready .jp-side{bottom:var(--jp-dock-total)}
+ .jp-ready #root .space{padding-bottom:max(12px,var(--jp-bottom))}
+ .jp-ready .jp-surface:not([hidden]){bottom:var(--jp-bottom)}
+}
+.jp-ready dialog:modal{
+ inset:var(--jp-top) var(--jp-right) var(--jp-bottom) var(--jp-left);
+ max-inline-size:calc(100vw - var(--jp-left) - var(--jp-right) - 12px);
+ max-block-size:calc(100dvh - var(--jp-top) - var(--jp-bottom) - 12px);
+}
+
+/* Juosta II surfaces and reading hierarchy for iPhone. */
+body.jp-ready {
+ font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+ --jp-pad: clamp(16px, 4vw, 24px);
+}
+.jp-ready.jp-native-tabs { --jp-dock: var(--jp-native-tab-height, 49px); }
+.jp-ready.jp-native-tabs .jp-dock { display:none; }
+.jp-ready .jp-header {
+ background: var(--bg);
+ color: var(--ink);
+ border-bottom: 1px solid var(--line);
+}
+.jp-header .jp-back { display:none; font-size:1rem; text-align:left; }
+.jp-in-module:not(.jp-present) .jp-brand { display:none; }
+.jp-in-module:not(.jp-present) .jp-back { display:block; }
+.jp-ready #root .hero-wrap {
+ margin:12px 0 0;
+ border-radius:18px;
+ overflow:hidden;
+}
+.jp-ready #root .widgets > .widget { box-shadow:none; }
+.jp-ready #root .sectionhead h2 { font-family: Manrope, system-ui, sans-serif; }
+.jp-ready #root .module-id h1, .jp-ready .jp-title {
+ font: 700 clamp(1.75rem, 6vw, 2.15rem)/1.15 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+ letter-spacing:-.035em;
+}
+.jp-ready #root .modulebar { border-bottom:1px solid var(--line); background:var(--bg); }
+.jp-ready .jp-module-menu { position:relative; flex:0 1 auto; max-width:100%; z-index:10; }
+.jp-ready .jp-module-menu > summary {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ min-height:44px;
+ padding:0 12px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:var(--paper);
+ cursor:pointer;
+}
+.jp-module-menu > summary::after { content:'⌄'; }
+.jp-ready #root .jp-module-menu .module-pages {
+ position:absolute;
+ inset:calc(100% + 4px) 0 auto auto;
+ width:max-content;
+ min-width:100%;
+ max-width:calc(100vw - 32px);
+ max-height:min(55dvh,24rem);
+ display:grid;
+ gap:0;
+ border:1px solid var(--line);
+ border-radius:14px;
+ background:var(--paper);
+ box-shadow:0 6px 20px #0003;
+}
+.jp-ready #root .jp-module-menu .module-pages a {
+ display:flex;
+ white-space:normal;
+ justify-content:flex-start;
+ color:var(--ink);
+}
+.jp-ready #root .jp-module-menu .module-pages a[aria-current=page] {
+ background:var(--bg);
+ font-weight:650;
+}
+.jp-ready #root .space:has(#river-ledger) { min-height:100dvh; height:auto; }
+.jp-ready #root iframe#river-ledger {
+ height:max(240px,calc(100dvh - var(--jp-header-total) - var(--jp-dock-total) - 93px));
+}
+.jp-grid {
+ display:block;
+ overflow:hidden;
+ border-radius:15px;
+ border:1px solid var(--line);
+ background:var(--paper);
+}
+.jp-grid:empty { display:none; }
+.jp-grid .jp-tile {
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;
+ gap:12px;
+ width:100%;
+ min-height:62px;
+ border:0;
+ border-radius:0;
+}
+.jp-grid .jp-tile + .jp-tile { border-top:1px solid var(--line); }
+.jp-app-label { display:grid; gap:3px; }
+.jp-grid .jp-symbol, .jp-grid .jp-tile small { margin:0; }
+.jp-grid .jp-tile b { font:650 1rem/1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.jp-grid .jp-tile > svg { width:14px; height:14px; color:var(--mute); }
+.jp-grid .jp-tile:focus-visible { outline-offset:-3px; }
+
+/* Only settings content scrolls; actions have their own opaque bottom row. */
+.jp-ready #account-dialog.jp-settings-dialog[open] {
+ display:flex;
+ flex-direction:column;
+ box-sizing:border-box;
+ height:calc(100dvh - var(--jp-top) - var(--jp-bottom) - 14px);
+ overflow:hidden;
+ padding:0;
+ border-radius:20px;
+ background:var(--paper);
+}
+.jp-ready #account-dialog .jp-settings-scroll {
+ flex:1 1 auto;
+ min-height:0;
+ overflow:auto;
+ overscroll-behavior:contain;
+ padding:20px var(--jp-pad);
+}
+.jp-ready #account-dialog .jp-settings-scroll footer {
+ position:static !important;
+ inset:auto !important;
+ transform:none !important;
+}
+.jp-ready #account-dialog .jp-settings-toolbar {
+ flex:0 0 auto;
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:12px var(--jp-pad);
+ border-top:1px solid var(--line);
+ background:var(--paper);
+}
+.jp-ready #account-dialog .jp-settings-toolbar button {
+ position:static !important;
+ flex:1 1 120px;
+ min-height:44px;
+ padding:10px 14px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--paper);
+ color:var(--ink);
+ font:650 14px/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+ box-shadow:none;
+}
+.jp-ready #account-dialog .jp-settings-toolbar .jp-settings-save {
+ background:var(--accent);
+ border-color:var(--accent);
+ color:var(--accent-ink,#fff);
+}
+.jp-ready #account-dialog .jp-settings-toolbar button:disabled { opacity:.45; }
+.jp-ready #account-dialog .jp-settings-original-action,
+.jp-ready #account-dialog .jp-settings-original-tree { display:none !important; }
+.jp-ready #account-dialog .jp-settings-picker { display:grid; gap:8px; margin-bottom:20px; }
+.jp-settings-picker > span { color:var(--mute); font-size:13px; font-weight:600; }
+.jp-ready #account-dialog .jp-settings-picker select {
+ width:100%;
+ min-height:48px;
+ padding:10px 12px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--bg);
+ color:var(--ink);
+ font:600 1rem/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+.jp-ready #account-dialog .jp-device-settings { margin-block:16px; }
+.jp-ready #account-dialog .jp-device-settings[hidden] { display:none; }
+.jp-ready #account-dialog .jp-settings-close { display:none !important; }
