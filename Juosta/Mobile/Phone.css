@@ -36,8 +36,6 @@ body.jp-ready{--jp-pad:clamp(14px,4vw,24px);--jp-header:52px;--jp-dock:60px;over
 .jp-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
 .jp-list .jp-setting{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:49px;text-align:left;padding:10px 14px;font-size:15px}.jp-setting:last-child{border-bottom:0}.jp-setting svg{width:14px;color:var(--mute)}
 .jp-manage,.jp-env{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 12px;font-size:14px;color:var(--accent)}.jp-env{float:right}
-.jp-ready #account-dialog{max-width:calc(100vw - 12px);max-height:calc(100dvh - 14px);overflow:auto}
-.jp-ready #account-dialog .settings-layout{display:block;min-width:0}.jp-ready #account-dialog .settings-tree{display:flex;flex-flow:row nowrap;overflow:auto;gap:5px}.jp-ready #account-dialog .section-link{white-space:nowrap;min-height:44px}
 @media(min-width:580px){.jp-grid,.jp-ready #root .widgets{grid-template-columns:repeat(2,minmax(0,1fr))}.jp-ready #root .widgets>.wide{grid-column:1/-1}.jp-ready .jp-surface:not([hidden]){padding-inline:max(24px,calc((100vw - 640px)/2))}}
 
 /* Keep figures on a single reading line and put charts beneath them on a phone. */
@@ -65,7 +63,6 @@ body.jp-ready{
 .jp-ready #root .space{padding:0 var(--jp-right) calc(var(--jp-dock-total) + 12px) var(--jp-left)}
 .jp-ready .jp-surface:not([hidden]){top:var(--jp-header-total);bottom:var(--jp-dock-total);padding-left:max(calc(var(--jp-pad) + var(--jp-left)),calc((100vw - 680px)/2));padding-right:max(calc(var(--jp-pad) + var(--jp-right)),calc((100vw - 680px)/2))}
 .jp-ready #root iframe#flight-tracker,.jp-ready #root iframe#river-ledger{min-height:max(240px,calc(100dvh - var(--jp-header-total) - var(--jp-dock-total) - 120px))}
-.jp-ready #account-dialog{max-width:calc(100vw - var(--jp-left) - var(--jp-right) - 12px);max-height:calc(100dvh - var(--jp-top) - var(--jp-bottom) - 14px);margin-block:auto}
 @media(max-height:480px) and (orientation:landscape){
  body.jp-ready{--jp-header:44px;--jp-dock:44px}
  .jp-dock button{grid-auto-flow:column;align-items:center;gap:8px}
@@ -187,70 +184,4 @@ body.jp-ready {
 .jp-grid .jp-tile > svg { width:14px; height:14px; color:var(--mute); }
 .jp-grid .jp-tile:focus-visible { outline-offset:-3px; }
 
-/* Only settings content scrolls; actions have their own opaque bottom row. */
-.jp-ready #account-dialog.jp-settings-dialog[open] {
- display:flex;
- flex-direction:column;
- box-sizing:border-box;
- height:calc(100dvh - var(--jp-top) - var(--jp-bottom) - 14px);
- overflow:hidden;
- padding:0;
- border-radius:20px;
- background:var(--paper);
-}
-.jp-ready #account-dialog .jp-settings-scroll {
- flex:1 1 auto;
- min-height:0;
- overflow:auto;
- overscroll-behavior:contain;
- padding:20px var(--jp-pad);
-}
-.jp-ready #account-dialog .jp-settings-scroll footer {
- position:static !important;
- inset:auto !important;
- transform:none !important;
-}
-.jp-ready #account-dialog .jp-settings-toolbar {
- flex:0 0 auto;
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- padding:12px var(--jp-pad);
- border-top:1px solid var(--line);
- background:var(--paper);
-}
-.jp-ready #account-dialog .jp-settings-toolbar button {
- position:static !important;
- flex:1 1 120px;
- min-height:44px;
- padding:10px 14px;
- border:1px solid var(--line);
- border-radius:12px;
- background:var(--paper);
- color:var(--ink);
- font:650 14px/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
- box-shadow:none;
-}
-.jp-ready #account-dialog .jp-settings-toolbar .jp-settings-save {
- background:var(--accent);
- border-color:var(--accent);
- color:var(--accent-ink,#fff);
-}
-.jp-ready #account-dialog .jp-settings-toolbar button:disabled { opacity:.45; }
-.jp-ready #account-dialog .jp-settings-original-action,
-.jp-ready #account-dialog .jp-settings-original-tree { display:none !important; }
-.jp-ready #account-dialog .jp-settings-picker { display:grid; gap:8px; margin-bottom:20px; }
-.jp-settings-picker > span { color:var(--mute); font-size:13px; font-weight:600; }
-.jp-ready #account-dialog .jp-settings-picker select {
- width:100%;
- min-height:48px;
- padding:10px 12px;
- border:1px solid var(--line);
- border-radius:12px;
- background:var(--bg);
- color:var(--ink);
- font:600 1rem/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-}
-.jp-ready #account-dialog .jp-device-settings { margin-block:16px; }
-.jp-ready #account-dialog .jp-device-settings[hidden] { display:none; }
-.jp-ready #account-dialog .jp-settings-close { display:none !important; }
+.jp-device-settings{margin-top:16px}

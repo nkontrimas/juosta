@@ -43,7 +43,15 @@
     if(viewport)viewport.content=ready ? previousViewport.replace(/,?\s*viewport-fit=[^,]+/i,'')+', viewport-fit=cover' : previousViewport;
     post({action:ready?'ready':'exit',status:lightBackground?'dark':'light',rail:color,surface,ink,mute});
   }
-  const settings=[['profile','Profile'],['preferences','Display Preferences'],['appearance','Appearance'],['contact','Contact Information'],['security','Security'],['applications','Applications'],['financial','Financial Accounts'],['data','Data Imports & Exports']];
+  const settings = [
+    ['profile', 'Profile'],
+    ['preferences', 'Display Preferences'],
+    ['contact', 'Contact Information'],
+    ['appearance', 'Appearance'],
+    ['notifications', 'Notifications'],
+    ['security', 'Security'],
+    ['privacy', 'Privacy & Data']
+  ];
   const modules = () => qa('#sidebar-apps button[data-act^="open-"]').map(source=>({
     source,id:source.dataset.act.slice(5),name:q('[lang="lt"]',source)?.textContent || source.textContent.trim(),
     detail:q('small',source)?.textContent || '',mark:q('svg',source)
@@ -53,7 +61,7 @@
     const profile=q('#nav [data-act="settings-profile"]');
     if(!profile) return;
     profile.click();
-    if(id!=='profile') q('#account-dialog [data-act="settings-'+id+'"]')?.click();
+    q('#account-dialog [data-act="settings-'+id+'"]')?.click();
   }
   function chooseApp(id) {
     closePanel(false);
@@ -106,6 +114,15 @@
       const list=el('div','jp-list');
       for(const [id,label] of settings){const b=btn(label,()=>openSetting(id),'jp-setting');b.append(icon('chevron'));list.append(b)}
       surface.append(list);
+      if (device) {
+        const deviceSettings = el('div', 'jp-list jp-device-settings');
+        for (const [label, action] of [['App Icon', 'app-icon'], ['Device unlock', 'manage']]) {
+          const row = btn(label, () => post({action}), 'jp-setting');
+          row.append(icon('chevron'));
+          deviceSettings.append(row);
+        }
+        surface.append(deviceSettings);
+      }
       const logout=q('#nav [data-act="logoff"]');if(logout)surface.append(btn('Log out',()=>{closePanel(false);logout.click()},'jp-manage'));
       const env=q('#nav .environment-switch');if(env){const a=el('a','jp-env',env.textContent.trim());a.href=env.href;surface.append(a)}
     }
@@ -163,118 +180,6 @@
     document.body.prepend(header);document.body.append(surface,sideRail,dock);
     publishBrand();
   }
-  let settingsDialog, settingsSection = 'profile';
-  function adaptSettings() {
-    const dialog = q('#account-dialog[open]');
-    if (!dialog) { settingsDialog = undefined; return; }
-    if (settingsDialog !== dialog) {
-      settingsDialog = dialog;
-    }
-    const selected = q('.settings-tree [aria-current="page"], .settings-tree [aria-selected="true"], .settings-tree .section-link.active', dialog);
-    const section = selected?.dataset.act?.replace('settings-', '') || settingsSection;
-    const layout = q('.settings-layout', dialog);
-    const tree = q('.settings-tree', dialog);
-    if (tree) {
-      let picker = q('.jp-settings-picker', layout || dialog);
-      if (!picker) {
-        picker = el('label', 'jp-settings-picker');
-        picker.append(el('span', '', 'Settings section'));
-        const select = el('select');
-        select.setAttribute('aria-label', 'Settings section');
-        select.addEventListener('change', () => {
-          settingsSection = select.value.replace('settings-', '');
-          qa('.settings-tree [data-act]', dialog).find(button => button.dataset.act === select.value)?.click();
-          q('.jp-settings-scroll', dialog)?.scrollTo({top:0});
-          schedule();
-        });
-        picker.append(select);
-        tree.before(picker);
-      }
-      const select = q('select', picker);
-      const links = qa('[data-act^="settings-"]', tree);
-      const signature = JSON.stringify(links.map(link => [link.dataset.act, link.textContent.trim()]));
-      if (select.dataset.signature !== signature) {
-        select.replaceChildren(...links.map(link => {
-          const option = el('option', '', link.textContent.trim());
-          option.value = link.dataset.act;
-          return option;
-        }));
-        select.dataset.signature = signature;
-      }
-      select.value = 'settings-' + section;
-      tree.classList.add('jp-settings-original-tree');
-    }
-    const content = layout && Array.from(layout.children).find(node => !node.matches('.settings-tree, .jp-settings-picker'));
-    if (device && content) {
-      let controls = q('.jp-device-settings', dialog);
-      if (!controls) {
-        controls = el('section', 'jp-device-settings jp-list');
-        content.append(controls);
-      }
-      const action = section === 'appearance' ? 'app-icon' : section === 'security' ? 'manage' : '';
-      if (controls.dataset.action !== action) {
-        controls.dataset.action = action;
-        controls.replaceChildren();
-        if (action) {
-          const button = btn(action === 'app-icon' ? 'App icon' : 'Device unlock · Face ID / Touch ID',
-            () => post({action}), 'jp-setting');
-          button.append(icon('chevron'));
-          controls.append(button);
-        }
-      }
-      controls.hidden = !action;
-    }
-    const buttons = qa('button:not(.jp-settings-toolbar button)', dialog);
-    const save = buttons.find(button => /^save changes$/i.test(button.textContent.trim()));
-    const cancel = buttons.find(button => /^cancel$/i.test(button.textContent.trim()));
-    if (cancel) {
-      // Cancel already provides a labeled dismissal action.
-      for (const button of buttons) {
-        const text = button.textContent.trim();
-        const label = button.getAttribute('aria-label') || button.getAttribute('title') || '';
-        if (/^[×✕✖x]$/i.test(text) || /^close(?: settings)?$/i.test(label)) {
-          button.classList.add('jp-settings-close');
-        }
-      }
-    }
-    if (save && cancel) {
-      dialog.classList.add('jp-settings-dialog');
-      let scroll = q(':scope > .jp-settings-scroll', dialog);
-      if (!scroll) {
-        scroll = el('div', 'jp-settings-scroll');
-        dialog.prepend(scroll);
-      }
-      // The original form and its handlers stay together inside the scrolling region.
-      for (const child of Array.from(dialog.children)) {
-        if (child !== scroll && !child.matches('.jp-settings-toolbar')) scroll.append(child);
-      }
-      let toolbar = q(':scope > .jp-settings-toolbar', dialog);
-      if (!toolbar) {
-        toolbar = el('div', 'jp-settings-toolbar');
-        toolbar.setAttribute('role', 'group');
-        toolbar.setAttribute('aria-label', 'Settings actions');
-        const dismiss = btn('Cancel', () => toolbar.cancelSource?.click(), 'jp-settings-cancel');
-        const commit = btn('Save Changes', () => toolbar.saveSource?.click(), 'jp-settings-save');
-        toolbar.append(dismiss, commit);
-        dialog.append(toolbar);
-      }
-      toolbar.cancelSource = cancel;
-      toolbar.saveSource = save;
-      const cancelProxy = q('.jp-settings-cancel', toolbar), saveProxy = q('.jp-settings-save', toolbar);
-      if (cancelProxy.disabled !== cancel.disabled) cancelProxy.disabled = cancel.disabled;
-      if (saveProxy.disabled !== save.disabled) saveProxy.disabled = save.disabled;
-      // Proxy clicks preserve the website's validation, save and cancel behavior.
-      cancel.classList.add('jp-settings-original-action');
-      save.classList.add('jp-settings-original-action');
-    }
-  }
-  document.addEventListener('click', event => {
-    const action = event.target.closest('[data-act^="settings-"]')?.dataset.act;
-    if (action) {
-      settingsSection = action.slice('settings-'.length);
-      schedule();
-    }
-  });
   function refresh(){
     queued=false;
     const root=q('#root'),ready=!!(root&&q('.shell #sidebar-apps',root)&&q('.content',root));
@@ -311,7 +216,6 @@
     }
     publishLayout(true);
     syncSheet();
-    adaptSettings();
     appSignature=sigApps;
     const hero=q('.dashboard-hero');
     if(hero && !q('.jp-quick',root)){

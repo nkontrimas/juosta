@@ -8,8 +8,8 @@ The app opens the live workspace at **https://sandbox.juosta.app/manojuosta**. S
 
 - **Workspace** shows the signed-in greeting, daily word, ordered widgets and charts. The shortcut row opens Flight Log, Cash Journal and Calendar when the corresponding applications are connected. Use **Customize widgets** for the sandbox's board editor.
 - **Apps** shows the applications available to your account in sidebar order. Search by Lithuanian name or purpose, then tap a tile to open the live module. Tap **Manage Applications** to change your selection.
-- **Account** opens profile, preferences, appearance, contact information, security, financial accounts, applications, and data import/export. Changes use the sandbox's own forms and save actions.
-- **Account → App icon** lets you choose a light or dark Home Screen icon in Giria, Jūra, Lietuva, Aidas or Sodai. Choose **Lietuva → Light · Default** to restore the primary icon. iOS remembers your choice for this installation independently of the workspace appearance.
+- **Account** lists settings sections. Open a section to edit its settings and tap **Back** to return to the list. Changes use the sandbox's forms and save actions.
+- **Account → App Icon** lets you choose a light or dark Home Screen icon in Giria, Jūra, Lietuva, Aidas or Sodai. Choose **Lietuva → Light · Default** to restore the primary icon. iOS remembers your choice for this installation independently of the workspace appearance.
 
 Oras retains Flight Log, Mileage, Status Timeline and flight entry. Upė retains General Ledger, Journal, Annual Review and its settings. Šaltinis retains Calendar, Journal and calendar entry. Export downloads that WebKit hands to the app open the iOS share sheet, including **Save to Files**. Onboarding, account verification and sign-out use the deployed website.
 
